@@ -21,7 +21,7 @@ All notable changes to Cipi are documented in this file.
   - **The vhost** denies PHP under `/content/uploads`, as under `/wp-content/uploads` and `/app/uploads` — in the vhost of a Radicle app only.
   - **Everywhere a WordPress app is**: WordPress's cron (`public/wp/wp-cron.php`), WP-CLI's `~/.wp-cli/config.yml` (`public/wp`), `cipi app logs` (`public/content/debug.log` and Acorn's `shared/storage/logs`), `cipi scan` (the uploads), `cipi sync` (the uploads and Acorn's storage), `cipi app show` (*WordPress — Radicle*), `cipi help app`. `--shared-dirs` refuses Radicle's own folders: `public/wp`, `public/content` and its `plugins`, `themes`, `mu-plugins`, `app`, `bedrock`, `database`, `resources`, `routes`, `storage`.
   - **`cipi cache <app> object` refuses a Radicle app** as it refuses a Bedrock one, and says where its configuration is (`bedrock/application.php`); `--json` and the panel say "not supported" for it.
-- **`--passphrase-stdin` for `cipi sync export` and `cipi sync list`**, as `cipi sync import` takes it: one line on standard input — not in the process list, nor in the line sudo writes to `auth.log`, as `--passphrase=` is. One or the other: the two together are refused.
+- **`--passphrase-stdin` for `cipi sync export` and `cipi sync list`**, as `cipi sync import` takes it: one line on standard input — not in the process list, nor in the line sudo writes to `auth.log`, as `--passphrase=` is. `export` refuses the two together.
 
 ### Changed
 
